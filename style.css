@@ -1,0 +1,387 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: black;
+    margin: 10px;
+}
+
+header, footer {
+    background-color: lightblue;
+    padding: 10px;
+}
+
+.logo {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    animation: miganie 2s infinite alternate;
+}
+
+@keyframes miganie {
+    from { color: black; }
+    to { color: red; }
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+}
+
+.menu li {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.menu a {
+    display: block;
+    padding: 6px 10px;
+    background-color: white;
+    color: black;
+    text-decoration: none;
+}
+
+.spis-tresci {
+    background-color: #f4f8fb;
+    border: 1px solid #b5d3e7;
+    padding: 8px 10px;
+    margin: 10px 0 15px 0;
+}
+
+.box1, .box2 {
+    border: 1px solid gray;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.box2 img {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    margin-top: 8px;
+}
+
+/* Tabela */
+.tabela-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid gray;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: lightblue;
+    color: black;
+}
+
+/* Listy */
+.lista-numerowana,
+.lista-punktowana {
+    padding-left: 22px;
+    margin-top: 8px;
+    margin-bottom: 14px;
+}
+
+.lista-numerowana li,
+.lista-punktowana li {
+    margin-bottom: 6px;
+}
+
+.linki-zewnetrzne {
+    margin-top: 12px;
+}
+
+/* Film i mapa Google */
+#multimedia-mapa {
+    margin-top: 20px;
+}
+
+.media-kontener {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.media-box {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: white;
+}
+
+.ramka-media {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* proporcje 16:9 */
+    height: 0;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.ramka-media iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+footer {
+    margin-top: 15px;
+}
+
+/* Telefon (< 600px): menu pionowe, box2 znika, kompaktowa tabela i listy */
+@media (max-width: 599px) {
+    .menu li {
+        display: block;
+    }
+
+    .menu a {
+        display: block;
+    }
+
+    .box2 {
+        display: none;
+    }
+
+    th, td {
+        padding: 6px;
+        font-size: 13px;
+    }
+
+    .lista-numerowana,
+    .lista-punktowana {
+        font-size: 14px;
+    }
+}
+
+/* Tablet (600px - 1199px): menu w jednym rzedzie, oba boxy pod soba */
+@media (min-width: 600px) and (max-width: 1199px) {
+    .menu li {
+        display: inline-block;
+        margin-right: 6px;
+        margin-bottom: 0;
+    }
+
+    .menu a {
+        display: inline-block;
+    }
+
+    .box2 {
+        display: block;
+    }
+
+    #listy-cudow {
+        margin-top: 15px;
+    }
+
+    th, td {
+        padding: 8px 10px;
+        font-size: 15px;
+    }
+}
+
+/* Komputer (>= 1200px): menu wysrodkowane, boxy, listy oraz film i mapa obok siebie */
+@media (min-width: 1200px) {
+    .menu ul {
+        text-align: center;
+    }
+
+    .menu li {
+        display: inline-block;
+        margin: 0 5px;
+    }
+
+    .menu a {
+        display: inline-block;
+    }
+
+    #opis {
+        display: flex;
+        gap: 20px;
+        align-items: stretch;
+        margin-top: 10px;
+    }
+
+    .box1, .box2 {
+        display: block;
+        margin-top: 0;
+    }
+
+    .box1 {
+        flex: 1;
+    }
+
+    .box2 {
+        flex: 1;
+    }
+
+    .listy-kontener {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .listy-kontener > div {
+        flex: 1;
+    }
+
+    .media-kontener {
+        flex-direction: row;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .media-box {
+        flex: 1;
+    }
+
+    th, td {
+        padding: 10px 12px;
+        font-size: 16px;
+    }
+}
+
+
+
+/* Formularz ankiety */
+.ankieta-form fieldset {
+    border: 1px solid gray;
+    padding: 12px;
+    margin-bottom: 14px;
+    background-color: white;
+}
+
+.ankieta-form legend {
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+.pole-formularza {
+    margin-bottom: 12px;
+}
+
+.pole-formularza label[for],
+.etykieta-grupy {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.pole-formularza input[type="text"],
+.pole-formularza input[type="number"],
+.pole-formularza select,
+.pole-formularza textarea {
+    width: 100%;
+    max-width: 500px;
+    padding: 7px 8px;
+    border: 1px solid gray;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    background-color: white;
+    color: black;
+}
+
+.opcja-wyboru {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: normal;
+}
+
+.przyciski-formularza {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.przyciski-formularza button {
+    padding: 8px 16px;
+    border: 1px solid #4a7c9b;
+    background-color: lightblue;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.przyciski-formularza button[type="reset"] {
+    background-color: #f0f0f0;
+    border-color: gray;
+}
+
+@media (max-width: 599px) {
+    .przyciski-formularza {
+        flex-direction: column;
+    }
+
+    .przyciski-formularza button {
+        width: 100%;
+    }
+}
+
+@media (min-width: 1200px) {
+    .ankieta-form {
+        max-width: 800px;
+    }
+}
+
+
+/* Galeria w układzie tabeli */
+.galeria-tabela {
+    width: 100%;
+    max-width: 800px;
+    margin: 15px auto;
+    border-collapse: separate;
+    border-spacing: 15px;
+    border: 3px solid #4a7c9b;
+    background-color: #e6f4fa;
+}
+
+.galeria-tabela td {
+    border: 2px solid gray;
+    padding: 8px;
+    background-color: white;
+    text-align: center;
+    vertical-align: middle;
+    width: 25%;
+}
+
+.galeria-tabela a {
+    display: block;
+}
+
+.galeria-tabela img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.galeria-tabela td a img:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 599px) {
+    .galeria-tabela {
+        border-spacing: 8px;
+    }
+
+    .galeria-tabela td {
+        padding: 5px;
+    }
+}
